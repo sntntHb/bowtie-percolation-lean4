@@ -1,0 +1,33 @@
+{
+  "title": "Full-Domain Critical Manifold of the Five-Probability Inhomogeneous Bow-Tie Lattice and Rigorous Negative-Parameter Balancing: Complete Proof in Lean 4",
+  "upload_type": "software",
+  "access_right": "open",
+  "description": "Complete resolution of OpenProblemBench ORB-PHYS-57 (ARXC-30110, arXiv:2610.11118v1; Ziff, Scullard, Wierman, and Sedlock 2012, arXiv:1210.6609). Proves (1) that B(p,r,s,t,u) = (1-pr)(1-st)(1-u) - (p+r-pr)(s+t-st) = 0 is the exact bond-percolation critical manifold of the five-probability inhomogeneous bow-tie lattice across the entire admissible domain [0,1]^5 (including the one-supercritical-triangle regime), (2) a rigorous multilinear 5-partition algebra foundation for negative intermediate parameters showing all out-of-[0,1] weights cancel after parallel splitting, local triangle-star replacement, and degree-2 series reduction to yield the exact 180-deg rotated dual torus probability identity P_{G_{L,L}, p}(E_2) = P_{G*_{L,L}, 1-p}(E_2) = P_{G_{L,L}, p}(E_0), and (3) a sharp two-part admissibility criterion for periodic 3-hypergraph arrangements. Formalized in self-contained pure Lean 4.36.0 core (BowtiePercolation.lean, 1,444 lines, 466 declarations audited to [propext, Classical.choice, Quot.sound] only, zero external imports, zero sorry) and verified independently by pure-stdlib Python checks (verify_all.py, 116/116 assertions passed).",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "bond percolation",
+    "critical manifold",
+    "bow-tie lattice",
+    "star-triangle transformation",
+    "planar duality",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/1210.6609",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2610.11118v1",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

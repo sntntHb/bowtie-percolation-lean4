@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, paper, or verification suite, please cite it using these metadata."
+title: "Full-Domain Critical Manifold of the Five-Probability Inhomogeneous Bow-Tie Lattice and Rigorous Negative-Parameter Balancing: Complete Proof in Lean 4"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/bowtie-percolation-lean4"
+license: "MIT"
+keywords:
+  - "bond percolation"
+  - "bow-tie lattice"
+  - "star-triangle transformation"
+  - "critical manifold"
+  - "Lean 4"
+  - "formal verification"

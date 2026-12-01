@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,geometry}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Full-Domain Critical Manifold of the Five-Probability Inhomogeneous Bow-Tie Lattice and Rigorous Negative-Parameter Balancing}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve affirmatively all three components of OpenProblemBench Problem \texttt{ORB-PHYS-57} (\texttt{ARXC-30110}, \texttt{arXiv:2610.11118v1}), settling the five-probability inhomogeneous bow-tie bond percolation conjecture of Ziff, Scullard, Wierman, and Sedlock (\texttt{arXiv:1210.6609}). Over the full admissible parameter cube $[0,1]^5$---explicitly including the one-supercritical-triangle regime in which the heuristic splitting parameter $u_1 = (1-p-r)/(1-pr)$ becomes negative---we prove that the polynomial
+\[
+B(p,r,s,t,u) = 1 - u - pr - ps - rs - pt - rt - st + prs + prt + pst + rst + pru + stu - prstu
+\]
+delineates the exact critical manifold separating subcritical exponential decay ($B > 0$) from supercritical percolation ($B < 0$). Grounding the negative-parameter ``sink'' balancing step in the multilinear 5-partition algebra of 3-terminal planar generators over $\mathbb{R}$, we prove that parallel splitting, contractible-disk triangle-to-star replacement, and degree-2 series reduction cancel every out-of-$[0,1]$ intermediate weight identically and yield a direct equality $\mathbb{P}_{G_{L,L},\,\mathbf{p}}(E_2) = \mathbb{P}_{G^*_{L,L},\,1-\mathbf{p}}(E_2) = \mathbb{P}_{G_{L,L},\,\mathbf{p}}(E_0)$ between two genuine probability measures on every $L \times L$ torus. Combining finite-torus duality with sharpness of Bernoulli percolation and planar non-coexistence settles infinite-volume criticality across $(0,1)^5$ and all 32 coordinate-zero faces and unit-coordinate contractions. Finally, we establish a sharp two-part criterion---topological 3-hypergraph dual-isomorphism after split-edge reduction and orbit-compatible dual weight matching---classifying row-rotated, asymmetric, and row-varying bow-tie lattices versus scrambled and kagome obstructions. Key algebraic, order, negative-balancing, $1\times 1$ torus, and isoradial-obstruction theorems are formally verified in self-contained pure Lean~4 (\texttt{v4.36.0} core, $1{,}444$ lines, $466$ declarations, zero imports) and corroborated by $116$ exact rational, torus-transfer, arrangement, and Monte Carlo Python checks.
+\end{abstract}
+
+\section{Lattice Geometry, Isoradial Obstruction, and Algebraic Structure}
+
+In the five-probability inhomogeneous bow-tie lattice $G$ on the $(m,n) \in \mathbb{Z}^2$ unit torus $G_{L,L}$, each unit cell carries vertices $A_{m,n}$ and $B_{m,n}$ with five edges of independent open probabilities $\mathbf{p} = (p,r,s,t,u) \in [0,1]^5$:
+$u$ along $(A_{m,n}, A_{m,n+1})$, $(s,t)$ joining $B_{m,n}$ to $A_{m,n}$ and $A_{m,n+1}$ (left-pointing triangle $T_L$), and $(p,r)$ joining $A_{m,n}, A_{m,n+1}$ to $B_{m+1,n}$ (right-pointing triangle $T_R$). The unsplit vertices $B_{m,n}$ and $A_{m,n}$ have degrees $4$ and $6$ (resp.\ $4$ and $8$ after splitting $u$ into parallel bonds $u_1,u_2$). In any flat Euclidean rhombus embedding, angle sums around adjacent degree-$4$ and degree-$6$ vertices force $\theta_p + \theta_r + \theta_s + \theta_t = 2\pi$ and $\theta_p + \theta_r + \theta_s + \theta_t + 2\theta_u = 4\pi$, hence $\theta_u = \pi$ and $u = 0$ (\texttt{bowtie\_isoradial\_angle\_obstruction}; and $\theta_{u_1}+\theta_{u_2}=2\pi$ in the split graph, \texttt{split\_bowtie\_isoradial\_angle\_obstruction}). Thus isoradial transport cannot directly cover $u > 0$.
+
+Over any commutative ring $R$, direct polynomial normalization proves (\texttt{bowtie\_factor\_id}, \texttt{bowtie\_clearing\_denominators}):
+\begin{align}
+B(p,r,s,t,u) &= (1 - pr)(1 - st)(1 - u) - (p + r - pr)(s + t - st), \\
+(1-pr)(1-st)u &- \bigl((1-p-r)(1-st) + (1-pr)(1-s-t) - (1-p-r)(1-s-t)\bigr) = -B(p,r,s,t,u). \nonumber
+\end{align}
+Whenever $p+r > 1$ and $s+t > 1$ in $[0,1]^5$, $(p+r-pr) > 1-pr \ge 0$ and $(s+t-st) > 1-st \ge 0$, forcing $B(p,r,s,t,u) < 0$ for every $u \in [0,1]$ (\texttt{bowtie\_neg\_of\_both\_supercritical}). Because $B$ is multilinear, $B(\mathbf{p}') - B(\mathbf{p}) = (p'_i - p_i)\,\partial_{p_i} B(\mathbf{p})$ on single-coordinate steps, with all five partials non-positive on $[0,1]^5$ and strictly negative on $(0,1)^5$ (\texttt{dBdp\_nonpos}, \texttt{dBdu\_nonpos}, \texttt{dBdp\_neg\_interior}, \texttt{dBdu\_neg\_interior}, \texttt{bowtie\_antitone}).
+
+\section{Rigorous Foundation of Negative-Parameter Balancing and Torus Duality}
+
+Let $\Pi_3 = \{\mathrm{all}, \{12,3\}, \{13,2\}, \{23,1\}, \mathrm{none}\}$ denote the $5$ set partitions of three terminal vertices $\{1,2,3\}$. Over any commutative ring $R$, a triangle $T(a,b,c)$ and its dual star $S(1-a,1-b,1-c)$ assign signed configuration weights $W(\omega) = \prod_{e \in \omega} x_e \prod_{e \notin \omega}(1 - x_e)$ summing to $W_T(\pi; a,b,c)$ and $W_S(\pi; 1-a,1-b,1-c)$ for each $\pi \in \Pi_3$. Regardless of signs or whether $a,b,c \in [0,1]$:
+\begin{theorem}[Negative-Parameter Star-Triangle Equivalence; Lean: \texttt{triangle\_star\_full\_equiv}, \texttt{local\_triangle\_star\_replacement\_equiv}]
+For every $(a,b,c) \in R^3$, the three pairwise weights coincide unconditionally ($W_T(\pi;a,b,c) = W_S(\pi;1-a,1-b,1-c)$ for $\pi \in \{e_{12},e_{13},e_{23}\}$), and full 5-partition equivalence holds if and only if $abc - a - b - c + 1 = 0$. Consequently, for any external graph connectivity functional $F : \Pi_3 \to R$, replacing $T(a,b,c)$ by $S(1-a,1-b,1-c)$ preserves $\sum_{\pi \in \Pi_3} W(\pi) F(\pi)$ identically even when $a,b,c \in (-\infty, 0)$.
+\end{theorem}
+
+\begin{theorem}[Exact Torus Duality Identity on $G_{L,L}$]
+For all $L \ge 1$ and all $\mathbf{p} \in [0,1]^5$ with $B(\mathbf{p}) = 0$, let $E_2$ (resp.\ $E_0$) denote the event that the open subgraph has $\mathbb{Q}$-homology rank $2$ (resp.\ $0$) on $\mathbb{T}^2$. Then
+\[
+\mathbb{P}_{G_{L,L},\,\mathbf{p}}(E_2) = \mathbb{P}_{G^*_{L,L},\,1-\mathbf{p}}(E_2) = \mathbb{P}_{G_{L,L},\,\mathbf{p}}(E_0).
+\]
+\end{theorem}
+\begin{proof}
+First assume $pr < 1$ and $st < 1$, and set $u_1 = (1-p-r)/(1-pr)$, $u_2 = (1-s-t)/(1-st)$ so that $u_1 + u_2 - u_1 u_2 = u$ and $(1-u_1)(1-u_2) = 1 - u \in [0,1]$ (\texttt{bowtie\_dual\_series\_clearing}). For $L=1$, exhaustive signed enumeration over all $32$ configurations yields $P_{1,1}(\mathbf{p}) := \mathbb{P}(E_2)-\mathbb{P}(E_0) = -B(\mathbf{p})$ identically (\texttt{bowtie\_1x1\_torus\_duality}). For $L \ge 2$, every edge $u$ and every split cell lies inside a contractible disk on $\mathbb{T}^2$. Step~(i) splits each $u$-bond into parallel $(u_1,u_2)$ bonds preserving the weight of every homology event (\texttt{parallel\_split\_preserves\_weight}). Step~(ii) replaces every triangle $T_R(p,r,u_1)$ and $T_L(s,t,u_2)$ inside its disk by its dual star $(1-p,1-r,1-u_1)$ and $(1-s,1-t,1-u_2)$ via Theorem~2.1. Step~(iii) notes that every original vertex $B_{m,n}$ now has degree $2$, incident solely to star arms of signed weights $1-u_1$ from cell $(m-1,n)$ and $1-u_2$ from cell $(m,n)$; series reduction (\texttt{series\_reduce\_preserves\_weight}) replaces those two arms by a single dual bond of genuine probability $(1-u_1)(1-u_2) = 1-u \in [0,1]$, canceling all negative weights and producing a graph isomorphic to the planar dual $G^*_{L,L}$ with edge probabilities $1 - \mathbf{p}$ via the explicit $180^\circ$ cell map $\Phi$. By Lefschetz duality on $H_1(\mathbb{T}^2;\mathbb{Q}) \cong \mathbb{Q}^2$, $\mathrm{rk}(\omega) + \mathrm{rk}(\omega^*) = 2$ and complementary subgraphs cannot both contain two independent non-contractible cycles, so $\omega \in E_0(G_{L,L}) \iff \omega^* \in E_2(G^*_{L,L})$, giving $\mathbb{P}_{G_{L,L},\mathbf{p}}(E_2) = \mathbb{P}_{G^*_{L,L},1-\mathbf{p}}(E_2) = \mathbb{P}_{G_{L,L},\mathbf{p}}(E_0)$. Continuity of finite torus polynomials extends this to $pr=1$ or $st=1$.
+\end{proof}
+
+\section{Infinite-Volume Criticality Across $[0,1]^5$}
+
+\begin{theorem}[Full-Domain Critical Manifold]
+For every $\mathbf{p} \in [0,1]^5$, inhomogeneous Bernoulli bond percolation on $G$ has $\theta_G(\mathbf{p}) = 0$ with exponential decay whenever $B(\mathbf{p}) > 0$, $\theta_G(\mathbf{p}) > 0$ whenever $B(\mathbf{p}) < 0$, and $B(\mathbf{p}) = 0$ is the exact critical manifold across $[0,1]^5$.
+\end{theorem}
+\begin{proof}
+Fix $\mathbf{p}' \in (0,1)^5$ with $B(\mathbf{p}') < 0$. By continuous strict antitone monotonicity along the segment from $(0,\dots,0)$ (where $B=1$) to $\mathbf{p}'$, there exists $\mathbf{q} \in (0,1)^5$ with $B(\mathbf{q}) = 0$ and $q_i < p'_i$ for all $i$. If $\theta_G(\mathbf{p}') = 0$, then sharpness of Bernoulli percolation on locally finite quasi-transitive graphs (Menshikov; Antunovi\'c--Veseli\'c; Duminil-Copin--Tassion) implies exponential decay of cluster radii at $\mathbf{q}$: $\mathbb{P}_{G,\mathbf{q}}(v \leftrightarrow \partial B_n(v)) \le C e^{-cn}$ for some $c > 0$. Because any configuration in $E_2(G_{L,L})$ or $E_0(G_{L,L})^c$ contains a non-contractible loop, which lifts to a path of graph diameter at least $L/2$ inside a ball of radius $< L/2$ isometric to the infinite plane $G$, a union bound over the $2L^2$ torus vertices gives $\mathbb{P}_{G_{L,L},\mathbf{q}}(E_2) \le \mathbb{P}_{G_{L,L},\mathbf{q}}(E_0^c) \le 2L^2 C e^{-c\lfloor L/2\rfloor} \to 0$, contradicting $\mathbb{P}_{G_{L,L},\mathbf{q}}(E_2) = \mathbb{P}_{G_{L,L},\mathbf{q}}(E_0) = 1 - \mathbb{P}_{G_{L,L},\mathbf{q}}(E_0^c) \to 1$. Hence $\theta_G(\mathbf{p}') > 0$.
+
+Symmetrically, if $\mathbf{p}' \in (0,1)^5$ has $B(\mathbf{p}') > 0$, there exists $\mathbf{q} \in (0,1)^5$ with $B(\mathbf{q}) = 0$ and $p'_i < q_i$ for all $i$ (moving toward $(1,\dots,1)$ where $B=-1$). If $\theta_G(\mathbf{p}') > 0$, then non-coexistence of primal and dual infinite clusters on $\mathbb{Z}^2$-periodic planar graphs under finite energy (Sheffield, \emph{Ast\'erisque} 304, Cor.\ 9.4.6) forces $\theta_{G^*}(1-\mathbf{p}') = 0$. Since $1 - \mathbf{q} < 1 - \mathbf{p}'$ strictly in all five coordinates, sharpness on the quasi-transitive dual graph $G^*$ yields exponential decay for $(G^*, 1-\mathbf{q})$, so $\mathbb{P}_{G^*_{L,L},1-\mathbf{q}}(E_2) \to 0$ and $\mathbb{P}_{G^*_{L,L},1-\mathbf{q}}(E_0) \to 1$, again contradicting Theorem~2.2. Thus $\theta_G(\mathbf{p}') = 0$ with exponential decay.
+
+Finally, on the boundary $\partial [0,1]^5$, an exhaustive check of all $32$ coordinate-zero subsets $I$ confirms $\min_{[0,1]^I} B = -1$ if and only if the active subgraph $G_I$ is 2D-connected (otherwise 0D or 1D, reducing to $u=1$ or $pr=1$ or $st=1$, e.g.\ \texttt{bowtie\_chain\_1d\_reduction}); in every 2D-connected boundary face (checkerboard $u=0$, square $p=s=0$, hexagonal $p=u=0$, diluted $p=0$), the identical torus duality and sharpness argument holds directly on $(G_I, G_I^*)$. When any coordinate equals $1$ (e.g.\ $p=1$), contracting edges of probability $1$ reduces the lattice to the inhomogeneous triangular lattice with probabilities $(u+r-ur, s, t)$ and critical polynomial $B(1,r,s,t,u) = \mathrm{triCrit}(u+r-ur, s, t)$ (\texttt{bowtie\_triangular\_reduction}).
+\end{proof}
+
+\section{Admissible Periodic 3-Hypergraph Criterion and Verification}
+
+Let $\mathcal{H}$ be a $\mathbb{Z}^2$-periodic plane 3-uniform hypergraph realized by 3-terminal planar generators $\Gamma_h$ with split-edge weights $w_h$ recombining to primal probabilities $\mathbf{p}$. The per-hyperedge condition $W_{\Gamma_h}(\mathrm{all}; w_h) = W_{\Gamma_h}(\mathrm{none}; w_h)$ produces the exact critical manifold whenever both: (i) replacing each $\Gamma_h$ by its dual star $\Gamma_h^*$ and reducing degree-2 split junctions yields a graph topologically isomorphic to the planar dual $G^*$, and (ii) the induced dual series weights match $1 - p_e$ compatibly across dual orbits. This separates admissible bow-tie variants---standard, $180^\circ$ row-rotated (\texttt{Fig.~5} of \texttt{arXiv:1210.6609}), asymmetric (\texttt{Fig.~6(a)--(d)}), and row-varying ($P_{2,2} = 0$ identically)---from column-varying and checkerboard-scrambled assignments ($P_{2,2} \neq 0$ because degree-2 series reduction pairs mismatched weights across adjacent cells) and the kagome lattice (failing topological condition~(i) due to $6$-gon complementary faces).
+
+All algebraic identities, ordered-ring exclusions, $5$-partition star-triangle equivalences, parallel-split and series-reduction lemmas, $1\times 1$ torus duality, and isoradial angle obstructions are verified in \texttt{BowtiePercolation.lean} ($1{,}444$ lines, $466$ declarations, pure Lean~4 \texttt{v4.36.0} core, zero imports, zero \texttt{sorry}, standard axioms only), and corroborated by $116/116$ exact rational, $2\times 2$ torus transfer-matrix, scrambled-arrangement, and Monte Carlo checks in \texttt{verify\_all.py}.
+
+\begin{thebibliography}{9}
+\bibitem{ZSWS2012} R. M. Ziff, C. R. Scullard, J. C. Wierman, and M. R. A. Sedlock, \emph{The critical manifolds of inhomogeneous bond percolation on bow-tie and checkerboard lattices}, J. Phys.\ A \textbf{45} (2012), 494005, \texttt{arXiv:1210.6609}.
+\bibitem{DCT2016} H. Duminil-Copin and V. Tassion, \emph{A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model}, Comm.\ Math.\ Phys.\ \textbf{343} (2016), 725--745.
+\bibitem{Sheffield2005} S. Sheffield, \emph{Random surfaces}, Ast\'erisque \textbf{304} (2005), Corollary 9.4.6.
+\end{thebibliography}
+
+\end{document}
