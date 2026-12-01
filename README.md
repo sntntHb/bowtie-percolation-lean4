@@ -1,5 +1,11 @@
 # Full-Domain Critical Manifold of the Five-Probability Inhomogeneous Bow-Tie Lattice (`ORB-PHYS-57`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24716252.svg)](https://doi.org/10.5281/zenodo.24716252)
+[![Unsolved Science PR #3419](https://img.shields.io/badge/unsolved--science-PR%20%233419-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3419)
+
+- **Zenodo Archive (v1.0.0):** [https://doi.org/10.5281/zenodo.24716252](https://doi.org/10.5281/zenodo.24716252) ([Record 24716252](https://zenodo.org/records/24716252))
+- **Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.24716251](https://doi.org/10.5281/zenodo.24716251)
+
 A **self-contained pure Lean 4 (`v4.36.0`) core formalization** and standalone mathematical paper resolving **ORB-PHYS-57** inside OpenProblemBench (`ARXC-30110`, [`arXiv:2610.11118v1`](https://arxiv.org/abs/2610.11118v1)): proving unconditionally across the full admissible cube $`[0,1]^5`$ the exact bond-percolation critical manifold $`B(p,r,s,t,u) = 0`$ conjectured by Ziff, Scullard, Wierman, and Sedlock (2012, [`arXiv:1210.6609`](https://arxiv.org/abs/1210.6609)), grounding negative-parameter balancing in multilinear 5-partition algebra, and characterizing admissible periodic 3-hypergraph arrangements.
 
 ---
