@@ -1,5 +1,7 @@
 # Full-Domain Critical Manifold of the Five-Probability Inhomogeneous Bow-Tie Lattice (`ORB-PHYS-57`)
 
+[![Verify Lean 4](https://github.com/sntntHb/bowtie-percolation-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/bowtie-percolation-lean4/actions/workflows/verify.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24716252.svg)](https://doi.org/10.5281/zenodo.24716252)
 [![Unsolved Science PR #3419](https://img.shields.io/badge/unsolved--science-PR%20%233419-blue)](https://github.com/Okidoki9903/unsolved-science/pull/3419)
 
